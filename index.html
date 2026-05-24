@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEBULA — Intelligent Health Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="Nebula.css" />
+</head>
+<body>
+
+<!-- EMERGENCY ALERT BANNER -->
+<div id="emergency-banner" class="emergency-banner hidden">
+  <div class="emergency-inner">
+    <span class="emergency-icon">🚨</span>
+    <span id="emergency-text">Emergency Alert Active</span>
+    <button onclick="dismissEmergency()" class="emergency-dismiss">✕</button>
+  </div>
+</div>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-content">
+    <div class="nebula-logo-anim">
+      <div class="orbit-ring ring-1"></div>
+      <div class="orbit-ring ring-2"></div>
+      <div class="orbit-ring ring-3"></div>
+      <div class="core-dot"></div>
+    </div>
+    <p class="preloader-text">NEBULA</p>
+    <p class="preloader-sub">Initializing Health Intelligence...</p>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="nav-container">
+    <div class="nav-brand">
+      <div class="brand-orb"></div>
+      <span>NEBULA</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#features" class="nav-link">Features</a></li>
+      <li><a href="#symptom-checker" class="nav-link">Symptoms</a></li>
+      <li><a href="#doctors" class="nav-link">Doctors</a></li>
+      <li><a href="#appointments" class="nav-link">Appointments</a></li>
+      <li><a href="#history" class="nav-link">My Health</a></li>
+      <li><a href="#drugs" class="nav-link">Medications</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-emergency" onclick="triggerEmergency()">SOS</button>
+      <button class="btn-ai-chat" onclick="toggleAIChat()">
+        <span class="ai-pulse"></span> AI Consult
+      </button>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+  <div class="hero-bg">
+    <canvas id="nebulaCanvas"></canvas>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span> AI-Powered Healthcare
+    </div>
+    <h1 class="hero-title">
+      Your Health,<br/>
+      <span class="gradient-text">Reimagined</span><br/>
+      by Intelligence
+    </h1>
+    <p class="hero-desc">NEBULA merges cutting-edge AI with compassionate care. Get instant consultations, track your wellness journey, and connect with world-class doctors — all in one intelligent platform.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="scrollToSection('symptom-checker')">Check Symptoms</button>
+      <button class="btn-outline" onclick="toggleAIChat()">Talk to AI Doctor</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num" data-target="98">0</span><span>%</span>
+        <span class="stat-label">Accuracy Rate</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="50">0</span><span>K+</span>
+        <span class="stat-label">Patients Served</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="24">0</span><span>/7</span>
+        <span class="stat-label">AI Availability</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="health-card floating">
+      <div class="hc-icon">❤️</div>
+      <div class="hc-info">
+        <span class="hc-label">Heart Rate</span>
+        <div class="hc-value">72 <span>BPM</span></div>
+        <div class="hc-bar"><div class="hc-bar-fill" style="width:72%"></div></div>
+      </div>
+    </div>
+    <div class="health-card floating delay-1">
+      <div class="hc-icon">🩺</div>
+      <div class="hc-info">
+        <span class="hc-label">Health Score</span>
+        <div class="hc-value">94 <span>/ 100</span></div>
+        <div class="hc-bar"><div class="hc-bar-fill green" style="width:94%"></div></div>
+      </div>
+    </div>
+    <div class="health-card floating delay-2">
+      <div class="hc-icon">💊</div>
+      <div class="hc-info">
+        <span class="hc-label">Medication</span>
+        <div class="hc-value">On <span>Track</span></div>
+        <div class="hc-badge good">✓ 3 of 3 today</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section id="features" class="features-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Platform Features</span>
+      <h2 class="section-title">Everything You Need<br/><span class="gradient-text">In One Place</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" data-delay="0">
+        <div class="fc-icon">🤖</div>
+        <h3>AI Consultation</h3>
+        <p>Real-time AI health consultations powered by advanced medical knowledge. Get instant, accurate health insights 24/7.</p>
+        <button class="fc-btn" onclick="toggleAIChat()">Start Consult →</button>
+      </div>
+      <div class="feature-card" data-delay="100">
+        <div class="fc-icon">🔬</div>
+        <h3>Symptom Checker</h3>
+        <p>Advanced symptom analysis with intelligent diagnosis suggestions and severity assessment powered by AI.</p>
+        <button class="fc-btn" onclick="scrollToSection('symptom-checker')">Check Now →</button>
+      </div>
+      <div class="feature-card" data-delay="200">
+        <div class="fc-icon">📅</div>
+        <h3>Appointment Booking</h3>
+        <p>Book, manage, and receive reminders for doctor appointments seamlessly. Never miss a health checkup.</p>
+        <button class="fc-btn" onclick="scrollToSection('appointments')">Book Now →</button>
+      </div>
+      <div class="feature-card" data-delay="300">
+        <div class="fc-icon">🚨</div>
+        <h3>Emergency Alerts</h3>
+        <p>Instant emergency alerts with one-tap SOS. Automatically notifies your emergency contacts and nearby hospitals.</p>
+        <button class="fc-btn" onclick="triggerEmergency()">Test Alert →</button>
+      </div>
+      <div class="feature-card" data-delay="400">
+        <div class="fc-icon">📊</div>
+        <h3>Patient History</h3>
+        <p>Comprehensive health records tracking. Monitor your health trends, past diagnoses, and treatment history.</p>
+        <button class="fc-btn" onclick="scrollToSection('history')">View History →</button>
+      </div>
+      <div class="feature-card" data-delay="500">
+        <div class="fc-icon">💊</div>
+        <h3>Drug Reminder</h3>
+        <p>Smart medication scheduling with intelligent reminders. Never miss a dose with our AI-powered drug tracker.</p>
+        <button class="fc-btn" onclick="scrollToSection('drugs')">Set Reminder →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYMPTOM CHECKER SECTION -->
+<section id="symptom-checker" class="symptom-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">AI Diagnosis</span>
+      <h2 class="section-title">Symptom <span class="gradient-text">Checker</span></h2>
+      <p>Select your symptoms and get an AI-powered preliminary assessment instantly</p>
+    </div>
+    <div class="symptom-checker-ui">
+      <div class="symptom-input-panel">
+        <div class="body-selector">
+          <h4>Body Region</h4>
+          <div class="body-regions">
+            <button class="region-btn active" data-region="head" onclick="selectRegion(this, 'head')">🧠 Head</button>
+            <button class="region-btn" data-region="chest" onclick="selectRegion(this, 'chest')">❤️ Chest</button>
+            <button class="region-btn" data-region="abdomen" onclick="selectRegion(this, 'abdomen')">🫀 Abdomen</button>
+            <button class="region-btn" data-region="limbs" onclick="selectRegion(this, 'limbs')">💪 Limbs</button>
+            <button class="region-btn" data-region="skin" onclick="selectRegion(this, 'skin')">🫁 Skin</button>
+            <button class="region-btn" data-region="general" onclick="selectRegion(this, 'general')">🌡️ General</button>
+          </div>
+        </div>
+        <div class="symptom-tags-panel">
+          <h4>Select Symptoms</h4>
+          <div class="symptom-tags" id="symptomTags"></div>
+        </div>
+        <div class="selected-symptoms">
+          <h4>Selected: <span id="selectedCount">0</span></h4>
+          <div id="selectedSymptoms" class="selected-list"></div>
+        </div>
+        <div class="severity-selector">
+          <h4>Overall Severity</h4>
+          <div class="severity-scale">
+            <button class="sev-btn active" data-sev="1" onclick="setSeverity(this,1)">Mild</button>
+            <button class="sev-btn" data-sev="2" onclick="setSeverity(this,2)">Moderate</button>
+            <button class="sev-btn" data-sev="3" onclick="setSeverity(this,3)">Severe</button>
+          </div>
+        </div>
+        <div class="duration-input">
+          <h4>Duration</h4>
+          <select id="symptomDuration" class="styled-select">
+            <option>Less than 24 hours</option>
+            <option>1-3 days</option>
+            <option>4-7 days</option>
+            <option>1-2 weeks</option>
+            <option>More than 2 weeks</option>
+          </select>
+        </div>
+        <button class="btn-primary full-width" onclick="analyzeSymptoms()">
+          🔬 Analyze Symptoms
+        </button>
+      </div>
+      <div class="symptom-result-panel" id="symptomResult">
+        <div class="result-placeholder">
+          <div class="placeholder-orb"></div>
+          <p>Select symptoms and click Analyze to get your AI health assessment</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS SECTION -->
+<section id="doctors" class="doctors-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Medical Team</span>
+      <h2 class="section-title">Contact Our <span class="gradient-text">Specialists</span></h2>
+      <p>Connect directly with our world-class medical professionals</p>
+    </div>
+    <div class="doctors-filter">
+      <button class="filter-btn active" onclick="filterDoctors(this, 'all')">All</button>
+      <button class="filter-btn" onclick="filterDoctors(this, 'cardiology')">Cardiology</button>
+      <button class="filter-btn" onclick="filterDoctors(this, 'neurology')">Neurology</button>
+      <button class="filter-btn" onclick="filterDoctors(this, 'pediatrics')">Pediatrics</button>
+      <button class="filter-btn" onclick="filterDoctors(this, 'oncology')">Oncology</button>
+      <button class="filter-btn" onclick="filterDoctors(this, 'general')">General</button>
+    </div>
+    <div class="doctors-grid" id="doctorsGrid"></div>
+  </div>
+</section>
+
+<!-- APPOINTMENTS SECTION -->
+<section id="appointments" class="appointments-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Schedule</span>
+      <h2 class="section-title">Book an <span class="gradient-text">Appointment</span></h2>
+    </div>
+    <div class="appointment-layout">
+      <div class="appointment-form-panel">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="apptName" placeholder="Enter your full name" class="styled-input" />
+        </div>
+        <div class="form-group">
+          <label>Select Doctor</label>
+          <select id="apptDoctor" class="styled-select"></select>
+        </div>
+        <div class="form-group">
+          <label>Appointment Type</label>
+          <div class="appt-type-grid">
+            <button class="appt-type-btn active" onclick="setApptType(this,'consultation')">💬 Consultation</button>
+            <button class="appt-type-btn" onclick="setApptType(this,'checkup')">🩺 Check-up</button>
+            <button class="appt-type-btn" onclick="setApptType(this,'follow-up')">📋 Follow-up</button>
+            <button class="appt-type-btn" onclick="setApptType(this,'emergency')">🚨 Urgent</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="apptDate" class="styled-input" />
+          </div>
+          <div class="form-group">
+            <label>Time</label>
+            <select id="apptTime" class="styled-select">
+              <option>09:00 AM</option>
+              <option>10:00 AM</option>
+              <option>11:00 AM</option>
+              <option>12:00 PM</option>
+              <option>02:00 PM</option>
+              <option>03:00 PM</option>
+              <option>04:00 PM</option>
+              <option>05:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Notes</label>
+          <textarea id="apptNotes" placeholder="Describe your concern briefly..." class="styled-textarea"></textarea>
+        </div>
+        <button class="btn-primary full-width" onclick="bookAppointment()">📅 Book Appointment</button>
+      </div>
+      <div class="appointment-list-panel">
+        <h3>Upcoming Appointments</h3>
+        <div id="appointmentList" class="appt-list"></div>
+        <div class="reminder-toggle">
+          <div class="rt-info">
+            <span>🔔 SMS Reminders</span>
+            <small>Get notified 1 hour before</small>
+          </div>
+          <div class="toggle-switch" id="smsToggle" onclick="toggleReminder(this)">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATIENT HISTORY SECTION -->
+<section id="history" class="history-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Health Records</span>
+      <h2 class="section-title">Patient <span class="gradient-text">History</span></h2>
+    </div>
+    <div class="history-layout">
+      <div class="history-sidebar">
+        <div class="patient-profile-card">
+          <div class="pp-avatar">
+            <div class="avatar-ring"></div>
+            <span>👤</span>
+          </div>
+          <div class="pp-info">
+            <h3 id="patientName">Alex Johnson</h3>
+            <span>Patient ID: NB-2024-0042</span>
+            <div class="health-score-ring">
+              <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="#1a1a2e" stroke-width="6"/>
+                <circle id="healthScoreArc" cx="40" cy="40" r="32" fill="none" stroke="url(#scoreGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="20" transform="rotate(-90 40 40)"/>
+                <defs>
+                  <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00f5d4"/>
+                    <stop offset="100%" style="stop-color:#7b2ff7"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="score-number">90</span>
+            </div>
+          </div>
+        </div>
+        <div class="history-nav">
+          <button class="hn-btn active" onclick="showHistoryTab(this,'overview')">📊 Overview</button>
+          <button class="hn-btn" onclick="showHistoryTab(this,'vitals')">❤️ Vitals</button>
+          <button class="hn-btn" onclick="showHistoryTab(this,'conditions')">🏥 Conditions</button>
+          <button class="hn-btn" onclick="showHistoryTab(this,'lab-results')">🧪 Lab Results</button>
+          <button class="hn-btn" onclick="showHistoryTab(this,'add-record')">➕ Add Record</button>
+        </div>
+      </div>
+      <div class="history-main" id="historyMain"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DRUG REMINDER SECTION -->
+<section id="drugs" class="drugs-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">Medication</span>
+      <h2 class="section-title">Drug <span class="gradient-text">Reminder</span></h2>
+    </div>
+    <div class="drugs-layout">
+      <div class="drug-add-panel">
+        <h3>Add Medication</h3>
+        <div class="form-group">
+          <label>Drug Name</label>
+          <input type="text" id="drugName" placeholder="e.g. Metformin 500mg" class="styled-input" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Dosage</label>
+            <input type="text" id="drugDose" placeholder="e.g. 1 tablet" class="styled-input" />
+          </div>
+          <div class="form-group">
+            <label>Frequency</label>
+            <select id="drugFreq" class="styled-select">
+              <option>Once daily</option>
+              <option>Twice daily</option>
+              <option>Three times daily</option>
+              <option>Every 8 hours</option>
+              <option>Weekly</option>
+              <option>As needed</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Reminder Time(s)</label>
+          <div id="drugTimes" class="drug-times">
+            <input type="time" class="styled-input time-input" value="08:00" />
+          </div>
+          <button class="add-time-btn" onclick="addDrugTime()">+ Add Time</button>
+        </div>
+        <div class="form-group">
+          <label>Start Date</label>
+          <input type="date" id="drugStart" class="styled-input" />
+        </div>
+        <div class="form-group">
+          <label>Notes / Instructions</label>
+          <input type="text" id="drugNotes" placeholder="e.g. Take with food" class="styled-input" />
+        </div>
+        <button class="btn-primary full-width" onclick="addDrug()">💊 Add Medication</button>
+      </div>
+      <div class="drug-list-panel">
+        <div class="drug-list-header">
+          <h3>My Medications</h3>
+          <div class="drug-progress">
+            <span id="drugTaken">0</span> / <span id="drugTotal">0</span> taken today
+            <div class="mini-progress"><div id="drugProgressBar" class="mini-bar" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div id="drugList" class="drug-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH RECOMMENDATIONS -->
+<section id="recommendations" class="recs-section">
+  <div class="section-container">
+    <div class="section-header">
+      <span class="section-tag">AI Insights</span>
+      <h2 class="section-title">Health <span class="gradient-text">Recommendations</span></h2>
+    </div>
+    <div class="recs-grid" id="recsGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="brand-orb"></div>
+        <span>NEBULA</span>
+      </div>
+      <p>Intelligent healthcare for the modern world. Powered by AI, driven by compassion.</p>
+      <div class="footer-social">
+        <a href="#">Twitter</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Platform</h4>
+      <a href="#features">Features</a>
+      <a href="#symptom-checker">Symptom Checker</a>
+      <a href="#doctors">Find Doctors</a>
+      <a href="#appointments">Appointments</a>
+    </div>
+    <div class="footer-links">
+      <h4>Resources</h4>
+      <a href="#">Health Blog</a>
+      <a href="#">Medical Encyclopedia</a>
+      <a href="#">Drug Database</a>
+      <a href="#">Emergency Guide</a>
+    </div>
+    <div class="footer-links">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">HIPAA Compliance</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 NEBULA Health Intelligence. All rights reserved.</p>
+    <p class="footer-disclaimer">Not a substitute for professional medical advice.</p>
+  </div>
+</footer>
+
+<!-- AI CHAT WIDGET -->
+<div id="aiChatWidget" class="ai-chat-widget hidden">
+  <div class="chat-header">
+    <div class="chat-ai-info">
+      <div class="ai-avatar">
+        <div class="ai-avatar-ring"></div>
+        <span>🤖</span>
+      </div>
+      <div>
+        <strong>NEBULA AI</strong>
+        <span class="ai-status">● Online</span>
+      </div>
+    </div>
+    <div class="chat-header-actions">
+      <button onclick="clearChat()" title="Clear chat">🗑</button>
+      <button onclick="toggleAIChat()" title="Close">✕</button>
+    </div>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-quick-actions" id="quickActions">
+    <button onclick="quickPrompt('I have a headache and fever')">🤕 Headache & Fever</button>
+    <button onclick="quickPrompt('What are general healthy habits?')">💚 Healthy Tips</button>
+    <button onclick="quickPrompt('I need help with my medication schedule')">💊 Medication Help</button>
+    <button onclick="quickPrompt('When should I see a doctor urgently?')">🚨 Urgent Signs</button>
+  </div>
+  <div class="chat-input-area">
+    <textarea id="chatInput" placeholder="Describe your symptoms or ask a health question..." rows="2"></textarea>
+    <button class="send-btn" onclick="sendAIMessage()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- DOCTOR CONTACT MODAL -->
+<div id="doctorModal" class="modal hidden">
+  <div class="modal-overlay" onclick="closeDoctorModal()"></div>
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeDoctorModal()">✕</button>
+    <div id="modalDoctorContent"></div>
+  </div>
+</div>
+
+<!-- NOTIFICATION TOAST -->
+<div id="toast" class="toast hidden">
+  <span id="toastIcon">✅</span>
+  <span id="toastMsg">Action completed!</span>
+</div>
+
+<script src="data.js"></script>
+<script src="canvas.js"></script>
+<script src="app.js"></script>
+<script src="AI Chat.js"></script>
+</body>
+</html>
